@@ -1,0 +1,1703 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../**/*.vue';
+
+/* =========================================
+   1. HOTARU HELPDESK - COLOR PALETTE
+========================================= */
+
+:root {
+    --color-primary: #BAE1CE;
+    --color-primary-hover: #A2D2BA;
+    --color-background: #000000;
+    --color-surface: #1C1C1C;
+    --color-input: #292929;
+    --color-border: #444444;
+    --color-text: #FFFFFF;
+    --color-muted: #AAAAAA;
+    --color-danger: #FF7777;
+    --color-danger-bg: #7D2929;
+    --color-danger-hover: #A83232;
+}
+
+/* =========================================
+   2. GLOBAL STYLE
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    transition: color 0.2s, background-color 0.2s;
+}
+
+/* =========================================
+   3. AUTHENTICATION
+========================================= */
+
+.login-container,
+.register-container {
+    width: 100%;
+    max-width: 430px;
+    margin: 60px auto;
+    padding: 35px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+.login-container h1,
+.register-container h1 {
+    margin-bottom: 8px;
+    text-align: center;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+.login-container > p:first-of-type,
+.register-container > p:first-of-type {
+    margin-bottom: 30px;
+    color: var(--color-muted);
+    text-align: center;
+    font-size: 13px;
+}
+
+.auth-logo {
+    display: block;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 18px;
+    object-fit: contain;
+}
+
+.login-container h2,
+.register-container h2 {
+    margin-bottom: 25px;
+    text-align: center;
+    font-size: 22px;
+}
+
+.login-container form div,
+.register-container form div {
+    margin-bottom: 18px;
+}
+
+.login-container label,
+.register-container label {
+    display: block;
+    margin-bottom: 8px;
+    color: #DDDDDD;
+    font-size: 14px;
+}
+
+.login-container input:not([type="checkbox"]),
+.register-container input:not([type="checkbox"]) {
+    width: 100%;
+    padding: 12px 14px;
+    background-color: var(--color-input);
+    border: 1px solid #555555;
+    border-radius: 7px;
+    color: var(--color-text);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-container input:focus,
+.register-container input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(186, 225, 206, 0.15);
+}
+
+.login-container input::placeholder,
+.register-container input::placeholder {
+    color: #888888;
+}
+
+.login-container button,
+.register-container button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    background-color: var(--color-primary);
+    border: none;
+    border-radius: 7px;
+    color: #111111;
+    font-size: 15px;
+    font-weight: bold;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.login-container button:hover,
+.register-container button:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.login-container button:active,
+.register-container button:active {
+    transform: scale(0.98);
+}
+
+.login-container > p:last-child,
+.register-container > p:last-child {
+    margin-top: 25px;
+    color: var(--color-muted);
+    text-align: center;
+    font-size: 13px;
+}
+
+.login-container a,
+.register-container a {
+    color: var(--color-primary);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login-container a:hover,
+.register-container a:hover {
+    color: var(--color-primary-hover);
+    text-decoration: underline;
+}
+
+/* Authentication Checkboxes */
+
+.auth-checkbox-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 9px;
+    width: 100%;
+    margin-top: 12px;
+}
+
+.auth-checkbox-row input[type="checkbox"] {
+    display: inline-block;
+    width: 16px !important;
+    height: 16px !important;
+    margin: 0 !important;
+    padding: 0;
+    flex: 0 0 16px;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+.auth-checkbox-row label,
+.auth-checkbox-row span {
+    display: inline;
+    margin: 0 !important;
+    padding: 0;
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.auth-checkbox-row label:hover,
+.auth-checkbox-row span:hover {
+    color: var(--color-primary);
+}
+
+.password-toggle {
+    margin-bottom: 0;
+}
+
+.remember-row {
+    margin-bottom: 20px;
+}
+
+/* =========================================
+   4. DASHBOARD LAYOUT
+========================================= */
+
+.dashboard-body {
+    min-height: 100vh;
+    background-color: var(--color-background);
+}
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* =========================================
+   5. SIDEBAR
+========================================= */
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 250px;
+    min-width: 250px;
+    min-height: 100vh;
+    padding: 25px 18px;
+    background-color: var(--color-surface);
+    border-right: 1px solid var(--color-border);
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 8px 30px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.sidebar-brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.sidebar-brand h2 {
+    color: var(--color-primary);
+    font-size: 19px;
+    letter-spacing: 1px;
+}
+
+.sidebar-brand span {
+    display: block;
+    color: var(--color-muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.sidebar-menu {
+    flex: 1;
+    padding-top: 25px;
+}
+
+.menu-label {
+    margin: 0 0 12px 10px;
+    color: var(--color-muted);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 6px;
+    border-radius: 7px;
+    color: var(--color-muted);
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.menu-item span {
+    width: 20px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.menu-item:hover,
+.menu-item.active {
+    background-color: rgba(186, 225, 206, 0.10);
+    color: var(--color-primary);
+}
+
+.sidebar-bottom {
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+}
+
+.logout-button {
+    width: 100%;
+    padding: 12px;
+    background-color: rgba(255, 80, 80, 0.10);
+    border: none;
+    border-radius: 7px;
+    color: var(--color-danger);
+    font-size: 14px;
+    text-align: left;
+    transition: 0.2s;
+}
+
+.logout-button:hover {
+    background-color: rgba(255, 80, 80, 0.20);
+}
+
+/* =========================================
+   6. MAIN CONTENT & TOPBAR
+========================================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 90px;
+    padding: 20px 35px;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.topbar h1 {
+    margin-bottom: 5px;
+    font-size: 23px;
+}
+
+.topbar p {
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+/* =========================================
+   7. PROFILE DROPDOWN
+========================================= */
+
+.profile-dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 10px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: var(--color-text);
+    text-align: left;
+    transition: background-color 0.2s;
+}
+
+.profile-info:hover {
+    background-color: rgba(186, 225, 206, 0.08);
+}
+
+.profile-avatar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background-color: var(--color-primary);
+    border-radius: 50%;
+    color: #111111;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.profile-details strong {
+    display: block;
+    font-size: 13px;
+}
+
+.profile-details span {
+    display: block;
+    margin-top: 4px;
+    color: var(--color-muted);
+    font-size: 11px;
+}
+
+.dropdown-arrow {
+    margin-left: 5px;
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+/* Dropdown Menu */
+
+.profile-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 1000;
+    width: 220px;
+    padding: 8px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    animation: dropdownFade 0.15s ease;
+}
+
+.profile-dropdown-menu[hidden] {
+    display: none !important;
+}
+
+.dropdown-user-info {
+    padding: 12px;
+}
+
+.dropdown-user-info strong {
+    display: block;
+    color: var(--color-text);
+    font-size: 13px;
+}
+
+.dropdown-user-info span {
+    display: block;
+    margin-top: 5px;
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.dropdown-divider {
+    height: 1px;
+    margin: 5px 0;
+    background-color: var(--color-border);
+}
+
+.dropdown-link,
+.dropdown-menu-link {
+    display: block;
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 7px;
+    color: var(--color-text);
+    font-size: 13px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.dropdown-link:hover,
+.dropdown-menu-link:hover {
+    background-color: rgba(186, 225, 206, 0.10);
+    color: var(--color-primary);
+}
+
+.profile-dropdown-menu form {
+    margin: 0;
+}
+
+.profile-dropdown-menu .logout-button {
+    display: block;
+    width: 100%;
+    padding: 11px 12px;
+    margin-top: 4px;
+    background-color: transparent;
+    border: none;
+    border-radius: 7px;
+    color: var(--color-danger);
+    font-size: 13px;
+    text-align: left;
+}
+
+.profile-dropdown-menu .logout-button:hover {
+    background-color: rgba(255, 80, 80, 0.12);
+}
+
+@keyframes dropdownFade {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   8. DASHBOARD CONTENT
+========================================= */
+
+.dashboard-content {
+    padding: 35px;
+}
+
+.welcome-section {
+    margin-bottom: 28px;
+}
+
+.welcome-section h2 {
+    margin-bottom: 8px;
+    font-size: 22px;
+}
+
+.welcome-section p {
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+/* =========================================
+   9. STATISTIC CARDS
+========================================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    padding: 22px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    transition: border-color 0.2s;
+}
+
+.stat-card:hover {
+    border-color: var(--color-primary);
+}
+
+.stat-card span {
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.stat-card h3 {
+    margin: 15px 0 8px;
+    color: var(--color-primary);
+    font-size: 30px;
+}
+
+.stat-card p {
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+/* =========================================
+   10. CONTENT CARDS
+========================================= */
+
+.content-card {
+    padding: 25px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+}
+
+.card-heading {
+    margin-bottom: 25px;
+}
+
+.card-heading h3 {
+    margin-bottom: 6px;
+    font-size: 17px;
+}
+
+.card-heading p {
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.empty-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+    border: 1px dashed var(--color-border);
+    border-radius: 8px;
+}
+
+.empty-state p {
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+/* =========================================
+   11. TICKET MANAGEMENT TABLE
+========================================= */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.ticket-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+}
+
+.ticket-table th,
+.ticket-table td {
+    padding: 16px 14px;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+    font-size: 13px;
+}
+
+.ticket-table th {
+    background-color: #242424;
+    color: var(--color-muted);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ticket-table td {
+    color: #DDDDDD;
+}
+
+.ticket-table tbody tr {
+    transition: background-color 0.2s;
+}
+
+.ticket-table tbody tr:hover {
+    background-color: #202020;
+}
+
+/* =========================================
+   12. TICKET STATUS
+========================================= */
+
+.ticket-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.status-open {
+    background-color: rgba(186, 225, 206, 0.15);
+    color: var(--color-primary);
+}
+
+.status-pending {
+    background-color: rgba(255, 193, 7, 0.15);
+    color: #FFC107;
+}
+
+.status-in_progress {
+    background-color: rgba(33, 150, 243, 0.15);
+    color: #64B5F6;
+}
+
+.status-resolved,
+.status-closed {
+    background-color: rgba(76, 175, 80, 0.15);
+    color: #81C784;
+}
+
+/* =========================================
+   14. FORM INPUTS
+========================================= */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #DDDDDD;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input:not([type="checkbox"]),
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    background-color: var(--color-input);
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    color: var(--color-text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(186, 225, 206, 0.15);
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+.form-group select option {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+}
+
+.form-group textarea {
+    min-height: 140px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #888888;
+}
+
+/* =========================================
+   15. FORM CHECKBOXES
+========================================= */
+
+/* Khusus checkbox Catatan Internal */
+
+.form-group .reply-checkbox {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 9px;
+    width: fit-content;
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.form-group .reply-checkbox input[type="checkbox"] {
+    display: inline-block !important;
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px;
+    margin: 0 !important;
+    padding: 0;
+    flex: 0 0 16px;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+.form-group .reply-checkbox span {
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================================
+   16. FORM BUTTONS
+========================================= */
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.cancel-button,
+.submit-button {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.cancel-button {
+    background-color: #333333;
+    border: 1px solid var(--color-border);
+    color: #FFFFFF;
+}
+
+.cancel-button:hover {
+    background-color: #444444;
+}
+
+.submit-button {
+    background-color: var(--color-primary);
+    border: none;
+    color: #111111;
+}
+
+.submit-button:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.cancel-button:active,
+.submit-button:active {
+    transform: scale(0.98);
+}
+
+/* =========================================
+   17. TICKET DETAIL
+========================================= */
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.detail-section {
+    margin-bottom: 22px;
+}
+
+.detail-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.detail-label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.detail-value {
+    color: var(--color-text);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.detail-description {
+    padding: 16px;
+    background-color: var(--color-input);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    color: var(--color-text);
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.detail-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: #303C36;
+    border-radius: 20px;
+    color: var(--color-primary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.detail-list-item {
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.detail-list-item:last-child {
+    border-bottom: none;
+}
+
+.detail-list-item p {
+    margin-top: 5px;
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+/* Detail Action Buttons */
+
+.detail-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.detail-back-button {
+    display: inline-block;
+    padding: 10px 16px;
+    background-color: var(--color-input);
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.detail-back-button:hover {
+    background-color: #353535;
+}
+
+/* Admin Delete Ticket Button */
+
+.delete-ticket-button {
+    display: inline-block;
+    padding: 10px 16px;
+    background-color: var(--color-danger-bg);
+    border: 1px solid #A94444;
+    border-radius: 7px;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.delete-ticket-button:hover {
+    background-color: var(--color-danger-hover);
+}
+
+.delete-ticket-button:active {
+    transform: scale(0.98);
+}
+
+.detail-empty {
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+.detail-alert {
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    background-color: #303C36;
+    border: 1px solid var(--color-primary);
+    border-radius: 8px;
+    color: var(--color-primary);
+}
+
+.detail-error {
+    margin-top: 6px;
+    color: var(--color-danger);
+    font-size: 13px;
+}
+
+/* =========================================
+   18. REPLY & ASSIGNMENT
+========================================= */
+
+.assignment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.assignment-form label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.assignment-form select,
+.assignment-form textarea {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--color-input);
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    color: var(--color-text);
+    font: inherit;
+}
+
+.assignment-form select:focus,
+.assignment-form textarea:focus {
+    border-color: var(--color-primary);
+    outline: 1px solid var(--color-primary);
+}
+
+.assignment-submit {
+    padding: 11px 16px;
+    background-color: var(--color-primary);
+    border: none;
+    border-radius: 7px;
+    color: #111111;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.assignment-submit:hover {
+    background-color: var(--color-primary-hover);
+}
+
+/* =========================================
+   19. CHANGE PASSWORD PAGE
+========================================= */
+
+.password-card {
+    width: 100%;
+    max-width: 650px;
+}
+
+.password-card .form-group {
+    margin-bottom: 20px;
+}
+
+.password-description {
+    margin-bottom: 25px;
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.password-card .password-toggle {
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+/* =========================================
+   20. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+    }
+
+    .sidebar-menu {
+        padding-top: 15px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 15px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .dashboard-content {
+        padding: 20px;
+    }
+
+    .profile-dropdown {
+        align-self: flex-end;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .login-container,
+    .register-container {
+        width: auto;
+        margin: 25px 15px;
+        padding: 25px;
+    }
+
+    .auth-logo {
+        width: 85px;
+        height: 85px;
+    }
+
+    .detail-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
+
+    .cancel-button,
+    .submit-button {
+        width: 100%;
+        text-align: center;
+    }
+
+    .content-card {
+        padding: 18px;
+    }
+
+    .profile-dropdown-menu {
+        width: 200px;
+    }
+
+    .detail-actions {
+        justify-content: stretch;
+    }
+
+    .detail-actions form,
+    .detail-actions form button,
+    .detail-back-button {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+
+/* =========================================
+   21. CATEGORY MANAGEMENT
+========================================= */
+
+.page-content {
+    padding: 30px 35px;
+}
+
+.page-content .detail-section {
+    padding: 25px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+}
+
+/* Category Header */
+
+.category-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.category-page-header h2,
+.category-form-header h2 {
+    margin-bottom: 8px;
+    font-size: 19px;
+}
+
+.category-page-header p,
+.category-form-header p {
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Category Buttons */
+
+.category-primary-button,
+.category-secondary-button,
+.category-edit-button,
+.category-toggle-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 15px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.category-primary-button {
+    background-color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    color: #111111;
+}
+
+.category-primary-button:hover {
+    background-color: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+}
+
+.category-secondary-button {
+    background-color: #333333;
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+}
+
+.category-secondary-button:hover {
+    background-color: #444444;
+}
+
+.category-edit-button {
+    background-color: rgba(186, 225, 206, 0.12);
+    border: 1px solid rgba(186, 225, 206, 0.35);
+    color: var(--color-primary);
+}
+
+.category-edit-button:hover {
+    background-color: rgba(186, 225, 206, 0.22);
+}
+
+.category-toggle-button {
+    background-color: rgba(255, 193, 7, 0.10);
+    border: 1px solid rgba(255, 193, 7, 0.30);
+    color: #FFC107;
+}
+
+.category-toggle-button:hover {
+    background-color: rgba(255, 193, 7, 0.20);
+}
+
+/* Category Search */
+
+.category-search-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.category-search-form input {
+    flex: 1;
+    min-width: 220px;
+    padding: 11px 14px;
+    background-color: var(--color-input);
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    color: var(--color-text);
+    font-size: 13px;
+    outline: none;
+}
+
+.category-search-form input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(186, 225, 206, 0.15);
+}
+
+.category-search-form input::placeholder {
+    color: #888888;
+}
+
+/* Category Table */
+
+.category-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.category-table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+}
+
+.category-table th,
+.category-table td {
+    padding: 15px 14px;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.category-table th {
+    background-color: #242424;
+    color: var(--color-muted);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.category-table td {
+    color: #DDDDDD;
+}
+
+.category-table td strong {
+    color: var(--color-text);
+}
+
+.category-table tbody tr {
+    transition: background-color 0.2s;
+}
+
+.category-table tbody tr:hover {
+    background-color: #252525;
+}
+
+.category-empty {
+    padding: 35px !important;
+    color: var(--color-muted) !important;
+    text-align: center !important;
+}
+
+/* Category Status */
+
+.category-status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.category-status.active {
+    background-color: rgba(76, 175, 80, 0.15);
+    color: #81C784;
+}
+
+.category-status.inactive {
+    background-color: rgba(255, 119, 119, 0.15);
+    color: var(--color-danger);
+}
+
+/* Category Actions */
+
+.category-action-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.category-action-group form {
+    margin: 0;
+}
+
+/* Category Pagination */
+
+.category-pagination {
+    margin-top: 22px;
+}
+
+.category-pagination nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.category-pagination nav > div:last-child {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.category-pagination a,
+.category-pagination span[aria-current="page"] {
+    display: inline-block;
+    padding: 8px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    color: var(--color-text);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.category-pagination span[aria-current="page"] {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #111111;
+    font-weight: bold;
+}
+
+.category-pagination a:hover {
+    background-color: var(--color-primary-hover);
+    color: #111111;
+}
+
+/* Category Forms */
+
+.category-form-header {
+    margin-bottom: 25px;
+}
+
+.category-form {
+    max-width: 750px;
+}
+
+.category-form textarea {
+    min-height: 130px;
+}
+
+.category-field-error {
+    display: block;
+    margin-top: 7px;
+    color: var(--color-danger);
+    font-size: 12px;
+}
+
+.category-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+/* Category Responsive */
+
+@media (max-width: 700px) {
+    .page-content {
+        padding: 20px;
+    }
+
+    .page-content .detail-section {
+        padding: 18px;
+    }
+
+    .category-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .category-search-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .category-search-form input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .category-search-form button,
+    .category-search-form a {
+        width: 100%;
+        text-align: center;
+    }
+
+    .category-action-group {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .category-action-group a,
+    .category-action-group button {
+        width: 100%;
+    }
+
+    .category-form-actions {
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
+
+    .category-form-actions a,
+    .category-form-actions button {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* =========================================
+   22. TICKET PAGINATION - MATCH USERS PAGE
+========================================= */
+
+.ticket-pagination {
+    width: 100%;
+    margin-top: 22px;
+}
+
+/* Laravel pagination layout */
+.ticket-pagination nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+}
+
+/* Informasi jumlah data */
+.ticket-pagination nav p,
+.ticket-pagination nav > div:first-child,
+.ticket-pagination nav > div:first-child * {
+    color: #FFFFFF !important;
+    font-size: 13px;
+}
+
+/* Kelompok tombol halaman */
+.ticket-pagination nav > div:last-child {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* Tombol nomor halaman dan panah */
+.ticket-pagination nav a,
+.ticket-pagination nav span[aria-current="page"],
+.ticket-pagination nav span[aria-disabled="true"] {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    height: 42px;
+    padding: 0 12px;
+    margin: 0;
+    box-sizing: border-box;
+    border: 1px solid #444444 !important;
+    border-radius: 8px !important;
+    background: #292929 !important;
+    color: #FFFFFF !important;
+    font-size: 13px;
+    line-height: 1;
+    text-decoration: none;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* Nomor halaman aktif: mint solid, sama seperti halaman Pengguna */
+.ticket-pagination nav span[aria-current="page"] {
+    border-color: #BAE1CE !important;
+    background: #BAE1CE !important;
+    color: #111111 !important;
+    font-weight: 700;
+}
+
+.ticket-pagination nav span[aria-current="page"] * {
+    color: #111111 !important;
+}
+
+/* Hover */
+.ticket-pagination nav a:hover {
+    border-color: #BAE1CE !important;
+    background: #383838 !important;
+    color: #BAE1CE !important;
+}
+
+/* Tombol sebelumnya/berikutnya yang nonaktif */
+.ticket-pagination nav span[aria-disabled="true"] {
+    border-color: #383838 !important;
+    background: #242424 !important;
+    color: #777777 !important;
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+.ticket-pagination nav svg {
+    width: 16px;
+    height: 16px;
+}
+
+.ticket-pagination nav a:focus,
+.ticket-pagination nav a:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+@media (max-width: 600px) {
+    .ticket-pagination nav {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ticket-pagination nav > div:last-child {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}
+
+/* =========================================
+   23. FIX INNER LARAVEL PAGINATION HIGHLIGHT
+========================================= */
+
+/* Hapus styling bawaan pada elemen di dalam nomor halaman aktif */
+.ticket-pagination nav span[aria-current="page"] > span,
+.ticket-pagination nav span[aria-current="page"] span {
+    display: inline !important;
+    min-width: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #111111 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* Pastikan nomor halaman aktif hanya memiliki satu latar mint */
+.ticket-pagination nav span[aria-current="page"] {
+    background: #BAE1CE !important;
+    color: #111111 !important;
+    border: 1px solid #BAE1CE !important;
+}
+
+/* =========================================
+   24. CATEGORY DELETE SECTION
+========================================= */
+
+.category-delete-section {
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid var(--color-border);
+}
+
+.category-delete-section h3 {
+    margin-bottom: 8px;
+    color: var(--color-danger);
+    font-size: 16px;
+}
+
+.category-delete-section p {
+    margin-bottom: 16px;
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.category-delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    background-color: var(--color-danger-bg);
+    border: 1px solid #A94444;
+    border-radius: 7px;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.category-delete-button:hover {
+    background-color: var(--color-danger-hover);
+}
+
+.category-delete-button:active {
+    transform: scale(0.98);
+}
+
+@media (max-width: 700px) {
+    .category-delete-button {
+        width: 100%;
+    }
+}
