@@ -1,23 +1,46 @@
+
+# Laravel / PHPUnit
 /.phpunit.cache
+.phpunit.result.cache
+
+# Dependencies
+/vendor
 /node_modules
+
+# Build files
 /public/build
 /public/hot
 /public/storage
+
+# Laravel runtime files
 /storage/*.key
 /storage/pail
-/vendor
+
+# Environment files (JANGAN UPLOAD)
 .env
-.env.backup
-.env.production
-.phpactor.json
-.phpunit.result.cache
-Homestead.json
-Homestead.yaml
-npm-debug.log
-yarn-error.log
+.env.*
+!.env.example
+
+# Authentication credentials
 /auth.json
+
+# IDE and editor settings
 /.fleet
 /.idea
 /.nova
 /.vscode
 /.zed
+.phpactor.json
+
+# OS / system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Homestead
+Homestead.json
+Homestead.yaml
+
+# NPM / Yarn logs
+npm-debug.log
+yarn-error.log
