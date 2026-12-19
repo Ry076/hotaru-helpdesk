@@ -190,34 +190,23 @@ User dapat membuat akun melalui halaman registrasi.
 
 ## 📸 Preview Aplikasi
 
-Screenshot aplikasi dapat ditambahkan pada bagian ini untuk memperlihatkan tampilan setiap halaman utama.
+Berikut merupakan tampilan antarmuka Hotaru Helpdesk berdasarkan masing-masing hak akses pengguna.
 
-Contoh struktur folder screenshot:
-
-```text
-docs/
-└── images/
-    ├── admin-dashboard.png
-    ├── staff-dashboard.png
-    ├── user-dashboard.png
-    └── ticket-management.png
-```
-
-Setelah screenshot tersedia, tampilkan menggunakan format berikut:
-
-```markdown
 ### Dashboard Administrator
+
 ![Admin Dashboard](docs/images/admin-dashboard.png)
 
 ### Dashboard Staff
+
 ![Staff Dashboard](docs/images/staff-dashboard.png)
 
 ### Dashboard User
+
 ![User Dashboard](docs/images/user-dashboard.png)
 
 ### Ticket Management
+
 ![Ticket Management](docs/images/ticket-management.png)
-```
 
 ## 🌐 Deployment ke Hosting
 
