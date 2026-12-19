@@ -92,7 +92,7 @@ Pastikan perangkat memiliki:
 Buka CMD atau terminal, kemudian jalankan:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Ry076/hotaru-helpdesk.git
 ```
 
 Masuk ke folder proyek:
@@ -145,6 +145,8 @@ Sesuaikan konfigurasi database dengan lingkungan lokal masing-masing.
 
 ### 5. Generate Application Key
 
+Jalankan perintah berikut:
+
 ```bash
 php artisan key:generate
 ```
@@ -155,7 +157,7 @@ php artisan key:generate
 php artisan migrate --seed
 ```
 
-Perintah ini akan menjalankan migration dan seeder yang tersedia di dalam proyek.
+Perintah ini akan membuat struktur database dan menjalankan seeder yang tersedia di dalam proyek.
 
 ### 7. Build Frontend Assets
 
@@ -184,7 +186,38 @@ Berikut akun demo yang tersedia untuk pengujian sistem:
 
 User dapat membuat akun melalui halaman registrasi.
 
-**Catatan:** Akun demo hanya untuk pengujian. Gunakan password yang aman apabila aplikasi sudah dipublikasikan.
+**Catatan:** Akun demo hanya untuk pengujian. Jangan menggunakan password demo untuk lingkungan produksi atau hosting publik.
+
+## 📸 Preview Aplikasi
+
+Screenshot aplikasi dapat ditambahkan pada bagian ini untuk memperlihatkan tampilan setiap halaman utama.
+
+Contoh struktur folder screenshot:
+
+```text
+docs/
+└── images/
+    ├── admin-dashboard.png
+    ├── staff-dashboard.png
+    ├── user-dashboard.png
+    └── ticket-management.png
+```
+
+Setelah screenshot tersedia, tampilkan menggunakan format berikut:
+
+```markdown
+### Dashboard Administrator
+![Admin Dashboard](docs/images/admin-dashboard.png)
+
+### Dashboard Staff
+![Staff Dashboard](docs/images/staff-dashboard.png)
+
+### Dashboard User
+![User Dashboard](docs/images/user-dashboard.png)
+
+### Ticket Management
+![Ticket Management](docs/images/ticket-management.png)
+```
 
 ## 🌐 Deployment ke Hosting
 
